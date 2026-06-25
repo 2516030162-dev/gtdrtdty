@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodHub - Hệ Thống Đặt Đồ Ăn Trực Tuyến</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Food<span>Hub</span></a>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Tìm món ăn, đồ uống..." oninput="searchFood()">
+                <button class="search-btn">🔍</button>
+            </div>
+
+            <div class="nav-actions">
+                <div class="cart-icon-wrapper" onclick="toggleCart(true)">
+                    <span class="cart-icon">🛒</span>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Món Ngon Giao Tận Cửa</h1>
+            <p>Đặt đồ ăn từ các nhà hàng bận rộn nhất, giao hàng an toàn, siêu tốc.</p>
+            <a href="#menu" class="cta-btn">Khám Phá Menu</a>
+        </div>
+    </section>
+
+    <section class="categories-section" id="menu">
+        <h2 class="section-title">Danh Mục Món Ăn</h2>
+        <div class="categories-container">
+            <button class="category-card active" onclick="filterCategory('all', this)">
+                <span class="cat-icon">🍽️</span> Tất Cả
+            </button>
+            <button class="category-card" onclick="filterCategory('burger', this)">
+                <span class="cat-icon">🍔</span> Burgers
+            </button>
+            <button class="category-card" onclick="filterCategory('pizza', this)">
+                <span class="cat-icon">🍕</span> Pizza
+            </button>
+            <button class="category-card" onclick="filterCategory('chicken', this)">
+                <span class="cat-icon">🍗</span> Gà Rán
+            </button>
+            <button class="category-card" onclick="filterCategory('drink', this)">
+                <span class="cat-icon">🥤</span> Đồ Uống
+            </button>
+        </div>
+    </section>
+
+    <section class="menu-section">
+        <div class="products-grid" id="menuContainer">
+            </div>
+    </section>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Giỏ Hàng Của Bạn</h3>
+            <span class="close-cart" onclick="toggleCart(false)">&times;</span>
+        </div>
+        
+        <div class="cart-body" id="cartItemsContainer">
+            </div>
+
+        <div class="cart-footer">
+            <div class="summary-row">
+                <span>Tạm tính:</span>
+                <span id="totalPrice">0đ</span>
+            </div>
+            <div class="summary-row">
+                <span>Phí giao hàng:</span>
+                <span id="shippingFee">15.000đ</span>
+            </div>
+            <hr>
+            <div class="summary-row total">
+                <span>Tổng cộng:</span>
+                <span id="finalPrice">0đ</span>
+            </div>
+            <button class="checkout-btn" onclick="processCheckout()">Tiến Hành Thanh Toán</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 FoodHub Express. Được thiết kế bởi Kỷ Nguyên Mới.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
